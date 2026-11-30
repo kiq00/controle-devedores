@@ -1,0 +1,14 @@
+# Ambiente virtual Python
+venv/
+__pycache__/
+*.py[cod]
+
+# Banco de dados local e variáveis de ambiente
+*.db
+*.sqlite3
+.env
+
+# Arquivos temporários do VS Code e sistema
+.vscode/
+.DS_Store
+Thumbs.db
