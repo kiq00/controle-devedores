@@ -10,7 +10,7 @@ class Devedor(Base):
     nome = Column(String(120), nullable=False)
     telefone = Column(String(30), nullable=True)
 
-    despesas = relationship("Despesas", back_populates="devedor", cascade="all, delete-orphan")
+    despesas = relationship("Despesa", back_populates="devedor", cascade="all, delete-orphan")
     pagamentos = relationship ("Pagamento", back_populates="devedor", cascade="all, delete-orphan")
 
 class Despesa(Base):
