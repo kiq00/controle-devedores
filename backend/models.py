@@ -24,6 +24,8 @@ class Despesa(Base):
     cartao_ou_conta = Column (String(80), nullable=False)
     total_parcelas = Column(Integer, nullable=False, default=1)
     data_compra = Column(Date, nullable=False, default=date.today)
+    data_vencimento = Column(Date, nullable=False)
+    observacao = Column(String(255), nullable=True)
 
     devedor = relationship("Devedor", back_populates="despesas")
 
