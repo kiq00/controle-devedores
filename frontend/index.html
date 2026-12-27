@@ -38,6 +38,9 @@
           <label for="descricao-despesa">Descrição da despesa</label>
           <input id="descricao-despesa" type="text" required placeholder="Ex.: Teclado mecânico" />
 
+          <label for="data-vencimento">Vencimento (1ª parcela / à vista)</label>
+          <input type="date" id="data-vencimento" name="data_vencimento" required />
+
           <div class="form-grid-2">
             <div>
               <label for="valor-despesa">Valor total (R$)</label>
@@ -85,7 +88,7 @@
       </div>
     </section>
 
-    <!-- Resumo do Mês Vigente -->
+<!-- Resumo do Mês Vigente -->
     <section class="card resumo-card">
       <div class="resumo-cabecalho">
         <div>
@@ -95,6 +98,18 @@
         <div class="filtro-devedor">
           <label for="select-devedor-resumo">Consultar devedor:</label>
           <select id="select-devedor-resumo"></select>
+        </div>
+        <!-- 1) Filtros de mês/ano aqui -->
+        <div class="form-grid-2">
+          <select id="filtro-mes" aria-label="Mês de referência">
+            <option value="1">Janeiro</option><option value="2">Fevereiro</option>
+            <option value="3">Março</option><option value="4">Abril</option>
+            <option value="5">Maio</option><option value="6">Junho</option>
+            <option value="7">Julho</option><option value="8">Agosto</option>
+            <option value="9">Setembro</option><option value="10">Outubro</option>
+            <option value="11">Novembro</option><option value="12">Dezembro</option>
+          </select>
+          <input type="number" id="filtro-ano" min="2000" max="2100" value="2026" />
         </div>
       </div>
 
@@ -133,11 +148,25 @@
           </tbody>
         </table>
       </div>
+
+      <!-- 2) Histórico com editar/excluir aqui -->
+      <h3>Histórico de Lançamentos</h3>
+      <div class="tabela-wrapper">
+        <table id="tabela-historico">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Descrição / Obs.</th>
+              <th>Data / Venc.</th>
+              <th>Valor</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="historico-corpo">
+            <tr class="tabela-vazia"><td colspan="5">Nenhum lançamento no período.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-
-    <div id="mensagem-status" class="status is-hidden"></div>
-  </main>
-
   <script src="app.js"></script>
 </body>
-</html>

@@ -225,3 +225,28 @@ th {
 .is-hidden {
   display: none;
 }
+
+#tabela-historico td:last-child {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-editar,
+.btn-excluir {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-editar {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-excluir {
+  background: #dc2626;
+  color: #fff;
+}
